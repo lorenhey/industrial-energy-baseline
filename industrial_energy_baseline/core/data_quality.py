@@ -1,3 +1,8 @@
+"""
+Controles de calidad de datos y procesamiento de contadores acumulativos.
+Data quality checks and cumulative meter (accumulator) processing.
+"""
+
 import pandas as pd
 import numpy as np
 from typing import Dict, List, Any, Optional

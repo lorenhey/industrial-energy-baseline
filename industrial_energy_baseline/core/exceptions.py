@@ -1,3 +1,8 @@
+"""
+Excepciones y advertencias de dominio para industrial-energy-baseline.
+Domain exceptions and warnings for industrial-energy-baseline.
+"""
+
 class IEBError(Exception):
     """Base class for all industrial-energy-baseline exceptions."""
     pass

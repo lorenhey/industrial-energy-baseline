@@ -4,16 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "industrial-energy-baseline"
-version = "0.1.0"
-description = "Herramienta open source para establecer, mantener, evaluar y auditar líneas base energéticas industriales."
+version = "1.4.0"
+description = "Herramienta open source para establecer, mantener, evaluar y auditar líneas base energéticas industriales. / Open-source tool to establish, maintain, evaluate, and audit industrial energy baselines."
 readme = "README.md"
-authors = [
-  { name = "Loren", email = "lorenhey@github.com" }
-]
-license = { text = "MIT" }
+license = { text = "CC0-1.0" }
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
+    "License :: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
     "Operating System :: OS Independent",
 ]
 dependencies = [

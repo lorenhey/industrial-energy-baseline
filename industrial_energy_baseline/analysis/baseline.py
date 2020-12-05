@@ -1,3 +1,8 @@
+"""
+Definición, ajuste y serialización de líneas base energéticas.
+Energy baseline definition, fitting, and serialization.
+"""
+
 import pandas as pd
 from typing import Dict, Any, List, Optional
 from datetime import datetime

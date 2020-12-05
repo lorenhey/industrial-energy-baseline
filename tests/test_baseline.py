@@ -8,13 +8,13 @@ from industrial_energy_baseline.analysis.performance import PerformanceEvaluator
 def test_baseline_golden_1(golden_dataset_1):
     df = golden_dataset_1
     
-    # Create baseline for 2024
+    # Create baseline for 2020
     baseline = Baseline(
-        name="BL-2024",
+        name="BL-2020",
         target="energy",
         drivers=["production", "cdd"],
-        start_date="2024-01-01",
-        end_date="2024-12-31"
+        start_date="2020-01-01",
+        end_date="2020-12-31"
     )
     
     baseline.fit(df, time_column="date")
@@ -31,20 +31,20 @@ def test_baseline_golden_1(golden_dataset_1):
     
     assert metrics['r2'] > 0.8
     
-    # Evaluate performance for 2025
+    # Evaluate performance for 2021
     evaluator = PerformanceEvaluator(baseline)
-    df_2025 = df[df["date"] >= "2025-01-01"].copy()
+    df_2021 = df[df["date"] >= "2021-01-01"].copy()
     
-    perf_result = evaluator.evaluate(df_2025, time_column="date")
+    perf_result = evaluator.evaluate(df_2021, time_column="date")
     summary = evaluator.get_summary(perf_result)
     
     # We expect savings because of the 10% reduction after day 500
     assert summary["total_saving"] > 0
     
-    # Check that before day 500 (in 2025 it's up to ~mid may), savings are around 0
-    # Day 500 is 2025-05-15
-    mask_before = (perf_result["date"] < "2025-05-15")
-    mask_after = (perf_result["date"] >= "2025-05-15")
+    # Check that before day 500 (in 2021 it's up to ~mid may), savings are around 0
+    # Day 500 is 2021-05-15
+    mask_before = (perf_result["date"] < "2021-05-15")
+    mask_after = (perf_result["date"] >= "2021-05-15")
     
     savings_before = perf_result.loc[mask_before, "saving"].mean()
     savings_after = perf_result.loc[mask_after, "saving"].mean()
@@ -58,7 +58,7 @@ def test_false_penalty(golden_dataset_1):
     but performance remains exactly the same.
     """
     np.random.seed(42)
-    dates = pd.date_range(start="2024-01-01", periods=730, freq="D")
+    dates = pd.date_range(start="2020-01-01", periods=730, freq="D")
     
     # Production increases in year 2
     production = np.concatenate([
@@ -79,23 +79,23 @@ def test_false_penalty(golden_dataset_1):
     })
     
     baseline = Baseline(
-        name="BL-2024",
+        name="BL-2020",
         target="energy",
         drivers=["production"],
-        start_date="2024-01-01",
-        end_date="2024-12-31"
+        start_date="2020-01-01",
+        end_date="2020-12-31"
     )
     baseline.fit(df, time_column="date")
     
-    df_2025 = df[df["date"] >= "2025-01-01"].copy()
+    df_2021 = df[df["date"] >= "2021-01-01"].copy()
     evaluator = PerformanceEvaluator(baseline)
-    perf_result = evaluator.evaluate(df_2025, time_column="date")
+    perf_result = evaluator.evaluate(df_2021, time_column="date")
     summary = evaluator.get_summary(perf_result)
     
     # Total consumption went up:
-    total_obs_2024 = df[df["date"] < "2025-01-01"]["energy"].sum()
-    total_obs_2025 = df_2025["energy"].sum()
-    assert total_obs_2025 > total_obs_2024
+    total_obs_2020 = df[df["date"] < "2021-01-01"]["energy"].sum()
+    total_obs_2021 = df_2021["energy"].sum()
+    assert total_obs_2021 > total_obs_2020
     
     # But savings should be around 0 because the model normalizes the increase
     assert abs(summary["saving_pct"]) < 1.0

@@ -1,7 +1,8 @@
 """
 Industrial Energy Baseline (IEB)
 
-A tool for rigorous energy baseline modeling and measurement & verification.
+Herramienta para modelado riguroso de líneas base energéticas industriales y medición y verificación (M&V).
+Tool for rigorous industrial energy baseline modeling and measurement & verification (M&V).
 """
 
-__version__ = "0.1.0"
+__version__ = "1.4.0"

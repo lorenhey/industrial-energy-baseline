@@ -1,3 +1,8 @@
+"""
+Evaluación de desempeño energético, ahorros normalizados y trayectoria CUSUM.
+Energy performance evaluation, normalized savings, and CUSUM tracking.
+"""
+
 import pandas as pd
 import numpy as np
 from typing import Dict, Any

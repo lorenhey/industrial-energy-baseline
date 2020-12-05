@@ -8,8 +8,8 @@ def test_baseline_serialization(golden_dataset_1):
         name="BL-Serialize",
         target="energy",
         drivers=["production", "cdd"],
-        start_date="2024-01-01",
-        end_date="2024-12-31"
+        start_date="2020-01-01",
+        end_date="2020-12-31"
     )
     baseline.fit(df, time_column="date")
     
@@ -23,9 +23,9 @@ def test_baseline_serialization(golden_dataset_1):
     baseline_loaded = Baseline.from_dict(b_dict)
     
     # Predict with both and compare
-    df_2025 = df[df["date"] >= "2025-01-01"].copy()
+    df_2021 = df[df["date"] >= "2021-01-01"].copy()
     
-    pred_orig = baseline.predict(df_2025)
-    pred_load = baseline_loaded.predict(df_2025)
+    pred_orig = baseline.predict(df_2021)
+    pred_load = baseline_loaded.predict(df_2021)
     
     pd.testing.assert_series_equal(pred_orig, pred_load, check_names=False)

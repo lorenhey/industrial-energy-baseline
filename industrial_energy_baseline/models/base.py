@@ -1,3 +1,8 @@
+"""
+Interfaz base abstracta para modelos de línea base energética.
+Abstract base interface for energy baseline models.
+"""
+
 import pandas as pd
 from abc import ABC, abstractmethod
 from typing import Dict, Any, List, Optional

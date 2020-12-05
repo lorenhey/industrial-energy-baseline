@@ -11,7 +11,7 @@ def golden_dataset_1():
     At day 500, we introduce a real saving of 10%.
     """
     np.random.seed(42)
-    dates = pd.date_range(start="2024-01-01", periods=730, freq="D")
+    dates = pd.date_range(start="2020-01-01", periods=730, freq="D")
     
     # Drivers
     production = np.random.normal(500, 50, 730)

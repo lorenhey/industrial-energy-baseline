@@ -1,3 +1,8 @@
+"""
+Modelo de regresión lineal múltiple (MCO / OLS) con métricas ISO 50006 y ASHRAE 14.
+Multiple linear regression (OLS) model with ISO 50006 and ASHRAE 14 metrics.
+"""
+
 import pandas as pd
 import numpy as np
 import statsmodels.api as sm
